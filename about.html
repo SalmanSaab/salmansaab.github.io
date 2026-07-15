@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="assets/style.css" />
 <style>
   .about-card p{font-size:15.5px;line-height:1.7;color:var(--sub);margin-bottom:12px;max-width:640px}
+  .portrait{float:right;width:min(190px,38%);border-radius:16px;border:1px solid var(--line);margin:0 0 14px 20px}
+  .about-card::after{content:"";display:block;clear:both}
   .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
   @media(max-width:640px){.facts{grid-template-columns:1fr}}
   .fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -34,6 +36,7 @@
 
   <section>
     <div class="card about-card reveal">
+      <img class="portrait" src="assets/img/salman2.jpg" alt="Salman Saab">
       <p>I'm a game developer based in Groningen. My work sits where games, AI systems and speech interfaces
         overlap: agents that operate on real codebases, characters driven by live language models, and voice
         pipelines connecting the two.</p>
@@ -51,7 +54,7 @@
       <div class="fact card reveal"><div class="k">Stack</div><p>Unity, C#, Python, Claude API &amp; agent SDK, Gemini, Whisper, ElevenLabs, web basics</p></div>
       <div class="fact card reveal"><div class="k">Ways of working</div><p>Scrum (led a multidisciplinary team as Scrum Master), fast iterations, ship first version early</p></div>
       <div class="fact card reveal"><div class="k">Education</div><p>CMGT year 3, Hanze UAS Groningen · Minor: AI and Your Future Profession</p></div>
-      <div class="fact card reveal"><div class="k">Languages</div><p>Arabic, English, Dutch (in progress — with help from Saskia, see projects)</p></div>
+      <div class="fact card reveal"><div class="k">Languages</div><p>Arabic, English, Dutch (in progress, with help from Saskia, see projects)</p></div>
     </div>
   </section>
 

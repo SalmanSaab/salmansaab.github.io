@@ -17,8 +17,7 @@
   .phone{width:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;
     box-shadow:0 18px 50px rgba(40,45,60,.14);overflow:hidden}
   .chat-top{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);background:#fbfaf7}
-  .ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ea6da,#7cc7e8);
-    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px}
+  .ava{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:50% 22%;display:block}
   .chat-top .who b{display:block;font-size:14px}
   .chat-top .who span{font-size:12px;color:var(--chat)}
   .chat-body{padding:16px 14px 18px;display:flex;flex-direction:column;gap:9px;min-height:230px;background:#f7f9fa}
@@ -80,13 +79,13 @@
     </div>
     <div class="phone">
       <div class="chat-top">
-        <div class="ava">S</div>
+        <img class="ava" src="assets/img/salman2.jpg" alt="Salman Saab">
         <div class="who"><b>Salman Saab</b><span>online</span></div>
       </div>
       <div class="chat-body" id="chat">
         <div class="msg">hey, Salman here</div>
         <div class="msg">this looks like Telegram because my most-used project is a coding agent that lives in mine</div>
-        <div class="msg">the rest of the work is under projects. all screenshots are real</div>
+        <div class="msg">the rest of the work is under projects. all screenshots are real, and one game you can play right in the browser</div>
         <div class="typing" id="typing"><i></i><i></i><i></i></div>
       </div>
     </div>
@@ -102,8 +101,8 @@
       </a>
       <a class="teaser reveal" href="projects.html#nova">
         <div class="k">Games</div>
-        <h3>Nova, a talking NPC</h3>
-        <p>A Unity character with no dialogue tree. Speak to her, she answers in character and remembers the conversation.</p>
+        <h3>Nova &amp; Projekt Kiosk</h3>
+        <p>An NPC with no dialogue tree that you talk to with your voice, and a narrative kiosk game playable in the browser.</p>
       </a>
       <a class="teaser reveal" href="projects.html#aifactory">
         <div class="k">Client work</div>
