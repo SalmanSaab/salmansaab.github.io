@@ -26,8 +26,7 @@
   .phone{width:min(430px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;
     box-shadow:0 18px 50px rgba(40,45,60,.12);overflow:hidden}
   .chat-top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#fbfaf7}
-  .ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2ea6da,#7cc7e8);
-    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
+  .ava{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}
   .chat-top .who b{display:block;font-size:15px}
   .chat-top .who span{font-size:12.5px;color:var(--accent)}
   .chat-body{padding:18px 16px 22px;display:flex;flex-direction:column;gap:10px;min-height:340px;
@@ -71,7 +70,9 @@
   /* ABOUT */
   .about{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;
     box-shadow:0 8px 24px rgba(40,45,60,.06)}
-  .about h2{font-size:22px;font-weight:800;margin-bottom:14px}
+  .about-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+  .about-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+  .about h2{font-size:22px;font-weight:800}
   .about p{font-size:15.5px;line-height:1.7;color:var(--sub);margin-bottom:12px;max-width:680px}
 
   footer{padding:44px 0 60px}
@@ -94,7 +95,7 @@
   <div class="chat-stage">
     <div class="phone">
       <div class="chat-top">
-        <div class="ava">S</div>
+        <img class="ava" src="assets/img/salman.jpg" alt="Salman Saab">
         <div class="who"><b>Salman Saab</b><span>online</span></div>
       </div>
       <div class="chat-body" id="chat">
@@ -190,7 +191,10 @@
 
   <section id="about">
     <div class="about">
-      <h2>About me</h2>
+      <div class="about-head">
+        <img src="assets/img/salman.jpg" alt="Salman Saab">
+        <h2>About me</h2>
+      </div>
       <p>I started using AI early and stayed skeptical for a while. The tools were not good enough, so I pulled back.
         That changed during my internship, when the models got better and I used them to wire a narrative game
         together in Unity. For once AI made me better at the technical work instead of doing it for me.</p>
