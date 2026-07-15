@@ -3,358 +3,234 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Salman Saab — Creative Technologist</title>
-<meta name="description" content="Salman Saab — game developer and creative technologist. I take ideas and ship them with AI: agents, apps, and game characters you can actually talk to." />
+<title>Salman Saab — Game Developer &amp; AI Builder</title>
 <style>
   :root{
-    --b1:#3f5ad6; --b2:#243b9e; --b3:#101c4d;
-    --ink:#ffffff; --muted:#c4ccf2; --soft:#9aa6dd;
-    --accent:#ffb02e;
-    --tile:rgba(255,255,255,.07); --line:rgba(255,255,255,.15);
+    --bg:#f3f2ee; --card:#ffffff; --ink:#20232a; --sub:#6d7480; --line:#e5e3dc;
+    --tg:#2ea6da; --bubble-in:#ffffff; --bubble-out:#daf0fb;
+    --accent:#2ea6da; --warm:#f6efe4;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);
+  body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(243,242,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;justify-content:space-between;align-items:center;height:60px}
+  .logo{font-weight:800;font-size:15px}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{color:var(--sub);text-decoration:none;font-size:14px;font-weight:600}
+  .nav-links a:hover{color:var(--ink)}
+
+  /* CHAT HERO */
+  .chat-stage{display:flex;justify-content:center;padding:56px 0 30px}
+  .phone{width:min(430px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;
+    box-shadow:0 18px 50px rgba(40,45,60,.12);overflow:hidden}
+  .chat-top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#fbfaf7}
+  .ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2ea6da,#7cc7e8);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
+  .chat-top .who b{display:block;font-size:15px}
+  .chat-top .who span{font-size:12.5px;color:var(--accent)}
+  .chat-body{padding:18px 16px 22px;display:flex;flex-direction:column;gap:10px;min-height:340px;
     background:
-      radial-gradient(65% 45% at 85% 0%, rgba(120,150,255,.5), transparent 60%),
-      radial-gradient(55% 38% at 6% 100%, rgba(255,176,46,.12), transparent 60%),
-      linear-gradient(150deg, var(--b1) 0%, var(--b2) 46%, var(--b3) 100%);
-    background-attachment:fixed;
-    min-height:100vh;
-  }
-  body::before{content:"";position:fixed;inset:0;
-    background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
-    background-size:34px 34px;opacity:.55;pointer-events:none;z-index:0}
-  .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 24px}
-
-  /* HEADER / HERO */
-  header{padding:72px 0 48px}
-  .eyebrow{font-size:13px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--accent)}
-  h1{font-size:clamp(40px,7vw,72px);line-height:.98;font-weight:900;letter-spacing:-2px;margin:18px 0 14px}
-  h1 .hl{color:var(--accent)}
-  .lede{font-size:clamp(16px,2.2vw,20px);line-height:1.5;color:var(--muted);max-width:640px}
-  .lede b{color:#fff}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-
-  .chip{font-size:12px;font-weight:700;color:#e9edff;background:rgba(255,255,255,.10);
-    border:1px solid var(--line);border-radius:999px;padding:5px 12px}
-  .chip.acc{color:#1a1205;background:var(--accent);border-color:var(--accent)}
-
-  .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
-  .links a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;
-    border:1px solid var(--line);border-radius:10px;padding:9px 16px;background:var(--tile);
-    transition:border-color .15s, transform .15s}
-  .links a:hover{border-color:var(--accent);transform:translateY(-2px)}
-  .links a span{color:var(--accent)}
+      radial-gradient(circle at 20% 10%, rgba(46,166,218,.05), transparent 45%),
+      #f7f9fa}
+  .msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;
+    opacity:0;transform:translateY(8px);transition:opacity .35s, transform .35s;
+    background:var(--bubble-in);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start;
+    box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .msg.show{opacity:1;transform:none}
+  .typing{align-self:flex-start;padding:12px 16px;border-radius:16px;border-bottom-left-radius:6px;
+    background:var(--bubble-in);border:1px solid var(--line);display:none}
+  .typing.show{display:flex;gap:4px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#b6bec9;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+  .chat-hint{text-align:center;font-size:12.5px;color:var(--sub);padding:10px 0 16px;background:#f7f9fa}
 
   /* SECTIONS */
-  section{padding:34px 0}
-  .sec-title{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
-  .sec-title h2{font-size:clamp(24px,3.5vw,34px);font-weight:900;letter-spacing:-.5px}
-  .sec-title .dot{color:var(--accent);font-size:30px;line-height:0}
-  .sec-title p{color:var(--soft);font-size:14px}
+  section{padding:44px 0}
+  .tier{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--sub);margin:34px 0 16px}
+  .tier b{color:var(--accent)}
 
-  /* BENTO GRID */
-  .bento{display:grid;gap:20px;grid-template-columns:repeat(6,1fr)}
-  .tile{background:var(--tile);border:1px solid var(--line);border-radius:20px;
-    box-shadow:0 14px 36px rgba(8,16,50,.30);padding:26px;display:flex;flex-direction:column;
-    overflow:hidden;transition:transform .18s, border-color .18s}
-  .tile:hover{transform:translateY(-3px);border-color:rgba(255,176,46,.45)}
-  .t-lg{grid-column:span 6}
-  .t-half{grid-column:span 3}
-  .t-third{grid-column:span 2}
-  @media (max-width:860px){ .t-half,.t-third{grid-column:span 6} }
-
-  .kicker{display:inline-flex;align-self:flex-start;font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;
-    color:#1a1205;background:var(--accent);padding:4px 10px;border-radius:6px}
-  .kicker.ghost{color:var(--accent);background:rgba(255,176,46,.14);border:1px solid rgba(255,176,46,.35)}
-  .tile h3{font-size:22px;font-weight:900;letter-spacing:-.4px;margin:12px 0 8px}
-  .tile .desc{font-size:14.5px;line-height:1.55;color:var(--muted)}
-  .tile .desc b{color:#fff}
-  .chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
-
-  .shots{display:grid;gap:12px;margin-top:18px}
-  .shots.two{grid-template-columns:1fr 1fr}
-  .shots.three{grid-template-columns:1fr 1fr 1fr}
-  @media (max-width:640px){ .shots.two,.shots.three{grid-template-columns:1fr} }
-  .shots img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;
-    background:#0b0d12}
-  .cap{font-size:12px;color:var(--soft);margin-top:6px;line-height:1.4}
-
-  /* split layout inside large tiles */
-  .split{display:flex;gap:26px;align-items:flex-start}
-  .split .txt{flex:1;min-width:260px}
-  .split .media{flex:1}
-  @media (max-width:860px){ .split{flex-direction:column} }
+  .cards{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;
+    box-shadow:0 8px 24px rgba(40,45,60,.06);transition:transform .15s, box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(40,45,60,.10)}
+  .card.wide{grid-column:span 2}
+  @media(max-width:760px){.card.wide{grid-column:span 1}}
+  .card h3{font-size:19px;font-weight:800;letter-spacing:-.2px;margin-bottom:8px}
+  .card p{font-size:14.5px;line-height:1.65;color:var(--sub)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tag{font-size:11.5px;font-weight:700;color:var(--sub);background:var(--warm);border-radius:6px;padding:4px 9px}
+  .card img{width:100%;border-radius:12px;border:1px solid var(--line);margin-top:16px;display:block}
+  .shots2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .shots2 img{margin-top:0}
+  @media(max-width:560px){.shots2{grid-template-columns:1fr}}
 
   /* ABOUT */
-  .about p{font-size:16px;line-height:1.65;color:var(--muted);max-width:760px;margin-bottom:14px}
-  .about p b{color:#fff}
+  .about{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;
+    box-shadow:0 8px 24px rgba(40,45,60,.06)}
+  .about h2{font-size:22px;font-weight:800;margin-bottom:14px}
+  .about p{font-size:15.5px;line-height:1.7;color:var(--sub);margin-bottom:12px;max-width:680px}
 
-  /* FOOTER */
-  footer{padding:48px 0 64px;border-top:1px solid var(--line);margin-top:40px}
-  footer .flow{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1.5px;
-    font-size:13px;text-transform:uppercase;color:var(--soft);margin-bottom:20px;flex-wrap:wrap}
-  footer .flow .dot{color:var(--accent)}
-  footer .fine{color:var(--soft);font-size:13px;margin-top:22px}
+  footer{padding:44px 0 60px}
+  .contact{display:flex;flex-wrap:wrap;gap:12px}
+  .contact a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:10px 18px;box-shadow:0 4px 12px rgba(40,45,60,.05)}
+  .contact a:hover{border-color:var(--accent)}
+  .fine{color:var(--sub);font-size:13px;margin-top:24px}
 </style>
 </head>
 <body>
+
+<nav><div class="wrap nav-in">
+  <div class="logo">Salman Saab</div>
+  <div class="nav-links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</div></nav>
+
 <div class="wrap">
 
-  <header>
-    <div class="eyebrow">Creative Technologist · Groningen, NL</div>
-    <h1>I take ideas<br>and <span class="hl">ship them</span> — with AI.</h1>
-    <p class="lede">
-      I'm <b>Salman Saab</b>, a game developer studying Creative Media &amp; Game Technologies at
-      Hanze University (year 3, AI minor). I build things that normally take a team:
-      <b>AI agents, apps, and game characters you can actually talk to</b> — designed, coded, and
-      debugged end to end.
-    </p>
-    <div class="hero-meta">
-      <span class="chip acc">Unity · C#</span>
-      <span class="chip">Claude API &amp; Agent SDK</span>
-      <span class="chip">Python</span>
-      <span class="chip">Speech pipelines (Whisper · TTS)</span>
-      <span class="chip">Scrum</span>
+  <div class="chat-stage">
+    <div class="phone">
+      <div class="chat-top">
+        <div class="ava">S</div>
+        <div class="who"><b>Salman Saab</b><span>online</span></div>
+      </div>
+      <div class="chat-body" id="chat">
+        <div class="msg">Hey, I'm Salman 👋</div>
+        <div class="msg">I'm a game developer in Groningen, and I build things with AI.</div>
+        <div class="msg">Most of my projects started as a problem in my own life. My meetings needed transcribing. My Dutch needed practice. My sister quit guitar.</div>
+        <div class="msg">So I built something for each one. And I actually use them.</div>
+        <div class="msg">This page looks like a chat because my favorite project is a coding agent I run from my phone, through Telegram.</div>
+        <div class="msg">Scroll down, I'll show you 👇</div>
+        <div class="typing" id="typing"><i></i><i></i><i></i></div>
+      </div>
+      <div class="chat-hint">This is how I introduce myself. The projects below are how I prove it.</div>
     </div>
-    <div class="links">
-      <a href="mailto:salmansaab35@gmail.com"><span>✉</span> salmansaab35@gmail.com</a>
-      <a href="https://t.me/Saabsalman" target="_blank" rel="noopener"><span>◈</span> Telegram</a>
-      <a href="https://www.linkedin.com/in/salman-saab-141b3a230" target="_blank" rel="noopener"><span>in</span> LinkedIn</a>
-      <a href="https://github.com/SalmanSaab" target="_blank" rel="noopener"><span>&lt;/&gt;</span> GitHub</a>
-    </div>
-  </header>
+  </div>
 
   <section id="projects">
-    <div class="sec-title">
-      <span class="dot">●</span>
-      <h2>Projects</h2>
-      <p>built from a goal, not a tutorial — and honest about what's finished and what's in progress</p>
-    </div>
 
-    <div class="bento">
-
-      <!-- NOVA -->
-      <div class="tile t-lg">
-        <div class="split">
-          <div class="txt">
-            <span class="kicker">Games × AI</span>
-            <h3>Nova — a game NPC you talk to</h3>
-            <p class="desc">
-              A Unity character with no dialogue tree. You hold a key and <b>speak</b>; Whisper
-              transcribes it, <b>Claude answers in character</b> with full conversation memory, and
-              ElevenLabs speaks the reply out loud. Nova is 28, has dry humor, and remembers what you
-              said ten exchanges ago. The hard part wasn't wiring three APIs into one async pipeline —
-              it was making a character worth talking to twice.
-            </p>
-            <div class="chips">
-              <span class="chip">Unity</span><span class="chip">C#</span><span class="chip">Claude API</span>
-              <span class="chip">OpenAI Whisper</span><span class="chip">ElevenLabs</span>
-            </div>
-          </div>
-          <div class="media">
-            <div class="shots">
-              <div>
-                <img src="assets/img/nova-1.png" alt="Nova responding in character in Unity" loading="lazy">
-                <div class="cap">Nova in-game: "Your insistence on calling me every name except the right one. Nova."</div>
-              </div>
-              <div>
-                <img src="assets/img/nova-2.png" alt="Nova demonstrating conversation memory" loading="lazy">
-                <div class="cap">Memory persistence: "Still Nova. See, we came full circle."</div>
-              </div>
-            </div>
-          </div>
+    <div class="tier"><b>●</b> Things I use every day</div>
+    <div class="cards">
+      <div class="card wide">
+        <h3>A coding agent in my pocket</h3>
+        <p>I work at a restaurant, and some shifts have an hour where everything is done and there is nothing to do.
+          I did not want to waste that time. So I built a coding agent I reach through Telegram: I send a message or
+          a voice note, it works on my real projects, edits files and runs tools, and answers back by text or voice.
+          It cannot change anything without my approval. It turned dead time into shipped work.</p>
+        <div class="tags"><span class="tag">claude-agent-sdk</span><span class="tag">Telegram API</span><span class="tag">voice in &amp; out</span><span class="tag">photo/video input</span></div>
+        <div class="shots2">
+          <img src="assets/img/telegram-arch.png" alt="How the agent works">
+          <img src="assets/img/telegram-chat.jpg" alt="A real session">
         </div>
       </div>
-
-      <!-- TELEGRAM AGENT -->
-      <div class="tile t-half">
-        <span class="kicker">AI Agents</span>
-        <h3>Telegram coding agent</h3>
-        <p class="desc">
-          A coding agent I run <b>from my phone</b>, built on the claude-agent-sdk. I send text, a
-          voice note, a photo or a video — it works on my real projects, edits files, runs tools, and
-          answers back by text or voice. One hard rule: <b>nothing changes without my approval</b>.
-          I use it almost every day; it turned dead time into shipped work.
-        </p>
-        <div class="chips">
-          <span class="chip">claude-agent-sdk</span><span class="chip">Telegram API</span>
-          <span class="chip">Voice in/out</span><span class="chip">Approval gate</span>
-        </div>
-        <div class="shots two">
-          <div>
-            <img src="assets/img/telegram-arch.png" alt="Telegram agent architecture" loading="lazy">
-            <div class="cap">Architecture: request → approval gate → tools</div>
-          </div>
-          <div>
-            <img src="assets/img/telegram-chat.jpg" alt="Real session with the Telegram agent" loading="lazy">
-            <div class="cap">A real session: ask → approve → delivered</div>
-          </div>
-        </div>
+      <div class="card">
+        <h3>Saskia, my Dutch tutor</h3>
+        <p>My Dutch teacher said to speak Dutch ten minutes a day, but nobody at home speaks Dutch. So I made Saskia.
+          She listens to me speak, corrects my word order, and when I get stuck and slip into English she hands the
+          words back in Dutch. My real teacher sat in on a session to evaluate her.</p>
+        <div class="tags"><span class="tag">speech to speech</span><span class="tag">web app</span></div>
+        <img src="assets/img/saskia.png" alt="Saskia correcting my Dutch">
       </div>
-
-      <!-- MEETING AGENT -->
-      <div class="tile t-half">
-        <span class="kicker">AI Agents</span>
+      <div class="card">
         <h3>Meeting Agent</h3>
-        <p class="desc">
-          Drop in a meeting recording of any length and get a structured report: summary, decisions,
-          action items, open questions, quotes. Not a fixed pipeline — <b>Claude decides which tools
-          to call</b> (inspect audio → transcribe → write → save) in an autonomous loop. Built in
-          Python with zero prior Python experience; used on real stakeholder interviews.
-        </p>
-        <div class="chips">
-          <span class="chip">Python</span><span class="chip">Claude tool use</span>
-          <span class="chip">Whisper</span><span class="chip">ffmpeg</span>
-        </div>
-        <div class="shots two">
-          <div>
-            <img src="assets/img/agent-run.png" alt="Agent calling tools autonomously" loading="lazy">
-            <div class="cap">Autonomous tool calls on a real recording</div>
-          </div>
-          <div>
-            <img src="assets/img/agent-done.png" alt="Agent finished, report saved" loading="lazy">
-            <div class="cap">Report generated and saved</div>
-          </div>
+        <p>Every stakeholder meeting in my group project produced a long recording, and transcribing them by hand was
+          eating hours. This agent takes an audio file of any length and decides on its own how to handle it:
+          inspect, transcribe, write the report, save it. I ran it on our real meetings.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Claude tool use</span><span class="tag">Whisper</span></div>
+        <img src="assets/img/agent-run.png" alt="The agent calling tools on a real recording">
+      </div>
+    </div>
+
+    <div class="tier"><b>●</b> Games</div>
+    <div class="cards">
+      <div class="card wide">
+        <h3>Nova, a game character you talk to</h3>
+        <p>A Unity NPC with no dialogue tree. You hold a key and speak. Whisper transcribes it, Claude answers as Nova,
+          and she speaks back. She remembers the whole conversation. The technical part was wiring three APIs into one
+          pipeline. The harder part was making a character worth talking to twice.</p>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Claude API</span><span class="tag">Whisper</span><span class="tag">ElevenLabs</span></div>
+        <div class="shots2">
+          <img src="assets/img/nova-1.png" alt="Nova responding in character">
+          <img src="assets/img/nova-2.png" alt="Nova remembering the conversation">
         </div>
       </div>
+    </div>
 
-      <!-- SASKIA -->
-      <div class="tile t-half">
-        <span class="kicker ghost">In progress</span>
-        <h3>Saskia — Dutch tutor</h3>
-        <p class="desc">
-          My Dutch teacher said: speak Dutch ten minutes a day. Nobody at home speaks Dutch, so I
-          built Saskia. She listens to me speak, <b>corrects my word order live</b>, and when I slip
-          into English mid-sentence she hands the words back in Dutch. I actually use her daily —
-          and my real teacher sat in on a session to evaluate her.
-        </p>
-        <div class="chips">
-          <span class="chip">Speech-to-speech</span><span class="chip">LLM feedback</span><span class="chip">Web app</span>
-        </div>
-        <div class="shots">
-          <div>
-            <img src="assets/img/saskia.png" alt="Saskia correcting Dutch word order" loading="lazy">
-            <div class="cap">Saskia correcting word order and translating new words</div>
-          </div>
+    <div class="tier"><b>●</b> Client work</div>
+    <div class="cards">
+      <div class="card wide">
+        <h3>AI Factory Groningen</h3>
+        <p>A real client with a vague brief: decide which organizations are ready to use publicly funded AI compute.
+          Our team of four designed a three-stage intake framework and a chatbot. I was Scrum Master, did the
+          AI-readiness research behind our assessment dimensions, and built the model comparison for the bot.</p>
+        <div class="tags"><span class="tag">Scrum Master</span><span class="tag">research</span><span class="tag">model comparison</span></div>
+        <img src="assets/img/scrum.png" alt="Our sprint board">
+      </div>
+    </div>
+
+    <div class="tier"><b>●</b> Building now</div>
+    <div class="cards">
+      <div class="card wide">
+        <h3>A guitar coach that sees you play</h3>
+        <p>My sister stopped learning guitar. Tutorials bored her, apps and teachers cost too much. I asked her: if I
+          made you a live teacher, would you try again? She said yes. Through the phone camera it sees her hands,
+          through the mic it hears what she plays, and it coaches her while she practises. Long-run build, not rushed.</p>
+        <div class="tags"><span class="tag">Gemini Live</span><span class="tag">camera + audio</span><span class="tag">in progress</span></div>
+        <div class="shots2">
+          <img src="assets/img/guitar-flow.png" alt="How the coach works">
+          <img src="assets/img/guitar-app.png" alt="Watching a real player">
         </div>
       </div>
+    </div>
 
-      <!-- GUITAR -->
-      <div class="tile t-half">
-        <span class="kicker ghost">In progress</span>
-        <h3>Guitar coach that sees you play</h3>
-        <p class="desc">
-          Built for my sister, who quit guitar because tutorials bored her. Through the phone camera
-          it sees her hands on the guitar, through the mic it hears what she plays, and it
-          <b>coaches back in real time</b> — closer to a teacher you talk to than a lesson track you
-          follow. Long-run build, tested with real users from the first web prototype.
-        </p>
-        <div class="chips">
-          <span class="chip">Gemini Live</span><span class="chip">Camera + audio</span><span class="chip">Real-time coaching</span>
-        </div>
-        <div class="shots two">
-          <div>
-            <img src="assets/img/guitar-flow.png" alt="Guitar coach system flow" loading="lazy">
-            <div class="cap">Camera and mic in → coaching decision → spoken feedback out</div>
-          </div>
-          <div>
-            <img src="assets/img/guitar-app.png" alt="The app watching a real player" loading="lazy">
-            <div class="cap">Watching a real player, reacting in the moment</div>
-          </div>
-        </div>
-      </div>
+  </section>
 
-      <!-- AI FACTORY -->
-      <div class="tile t-half">
-        <span class="kicker">Client work</span>
-        <h3>AI Factory Groningen — intake framework</h3>
-        <p class="desc">
-          Real client, vague brief: decide which organizations are ready to use publicly funded AI
-          compute. Our team of four designed a <b>3-stage intake framework + chatbot</b>. My part:
-          <b>Scrum Master</b> (Trello, sprints, stakeholder contact), the AI-readiness research that
-          shaped our five assessment dimensions, and the LLM model comparison behind the build.
-        </p>
-        <div class="chips">
-          <span class="chip">Scrum Master</span><span class="chip">Research</span>
-          <span class="chip">Model comparison</span><span class="chip">EuroHPC context</span>
-        </div>
-        <div class="shots">
-          <div>
-            <img src="assets/img/scrum.png" alt="Trello sprint board for the AI Factory project" loading="lazy">
-            <div class="cap">Running the team's sprints on Trello</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ENVIRONMENT DESIGN -->
-      <div class="tile t-lg">
-        <div class="split">
-          <div class="txt">
-            <span class="kicker">Game craft</span>
-            <h3>Environment design in Unity</h3>
-            <p class="desc">
-              The visual side of the game work: nature-inspired terrain sculpted from scratch —
-              mountains, a volcano built for climbing instead of walking paths, reflective lakes,
-              snow-covered peaks. Topography, vegetation, and mood boards, all hand-tuned for
-              immersion.
-            </p>
-            <div class="chips">
-              <span class="chip">Unity terrain</span><span class="chip">Blender</span><span class="chip">Shaders</span>
-            </div>
-          </div>
-          <div class="media">
-            <div class="shots two">
-              <div><img src="assets/img/env-2.png" alt="Unity landscape with mountains and lake" loading="lazy"></div>
-              <div><img src="assets/img/env-3.png" alt="Unity volcano environment" loading="lazy"></div>
-              <div><img src="assets/img/env-1.jpg" alt="Unity terrain view" loading="lazy"></div>
-              <div><img src="assets/img/env-4.png" alt="Environment mood board" loading="lazy"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
+  <section id="about">
+    <div class="about">
+      <h2>About me</h2>
+      <p>I started using AI early and stayed skeptical for a while. The tools were not good enough, so I pulled back.
+        That changed during my internship, when the models got better and I used them to wire a narrative game
+        together in Unity. For once AI made me better at the technical work instead of doing it for me.</p>
+      <p>Since then I went from using AI to building with it. I push tools until they break, because where they break
+        is where you learn how they actually work. That also keeps me honest about what they can and cannot do.</p>
+      <p>I'm in my third year of Creative Media &amp; Game Technologies at Hanze University, with a minor in AI.
+        Based in Groningen, originally from Kuwait. Next to building, I've led teams as Scrum Master, I work in a
+        restaurant, and I'm learning Dutch. Saskia helps.</p>
     </div>
   </section>
 
-  <section id="about" class="about">
-    <div class="sec-title">
-      <span class="dot">●</span>
-      <h2>About</h2>
+  <footer id="contact">
+    <div class="contact">
+      <a href="mailto:salmansaab35@gmail.com">✉ salmansaab35@gmail.com</a>
+      <a href="https://t.me/Saabsalman" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.linkedin.com/in/salman-saab-141b3a230" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SalmanSaab" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p>
-      I started using AI early and stayed skeptical for years — the tools weren't good enough. That
-      changed when I used Claude Code to wire a narrative game together during my internship and it
-      made me <b>better</b> at the technical work instead of doing it for me. Since then I've gone
-      from using AI to building with it: agents, speech pipelines, tool loops, and characters.
-    </p>
-    <p>
-      What I care about is shipping. Every project above started as a real problem — my sister quit
-      guitar, my meetings needed transcribing, my Dutch needed practice — and became a working thing.
-      I push tools until they break, because <b>where they break is where you learn how they actually
-      work</b>. That also keeps me honest about what AI can and can't do.
-    </p>
-    <p>
-      Next to building, I've led multidisciplinary teams as Scrum Master and I'm learning Dutch.
-      Based in Groningen, originally from Kuwait, powered by an unreasonable amount of curiosity.
-    </p>
-  </section>
-
-  <footer>
-    <div class="flow">
-      Idea <span class="dot">→</span> Build <span class="dot">→</span> Break <span class="dot">→</span> Understand <span class="dot">→</span> Ship
-    </div>
-    <div class="links">
-      <a href="mailto:salmansaab35@gmail.com"><span>✉</span> salmansaab35@gmail.com</a>
-      <a href="https://t.me/Saabsalman" target="_blank" rel="noopener"><span>◈</span> Telegram</a>
-      <a href="https://www.linkedin.com/in/salman-saab-141b3a230" target="_blank" rel="noopener"><span>in</span> LinkedIn</a>
-      <a href="https://github.com/SalmanSaab" target="_blank" rel="noopener"><span>&lt;/&gt;</span> GitHub</a>
-    </div>
-    <p class="fine">© 2026 Salman Saab · Designed and built by me (with my own agents on the team).</p>
+    <p class="fine">© 2026 Salman Saab · built by me, reviewed by my agents</p>
   </footer>
 
 </div>
+
+<script>
+  const msgs = document.querySelectorAll('.msg');
+  const typing = document.getElementById('typing');
+  let i = 0;
+  function next(){
+    if(i >= msgs.length){ typing.classList.remove('show'); return; }
+    typing.classList.add('show');
+    const delay = 500 + Math.min(msgs[i].textContent.length * 14, 1300);
+    setTimeout(()=>{
+      typing.classList.remove('show');
+      msgs[i].classList.add('show');
+      msgs[i].parentNode.insertBefore(typing, msgs[i+1] || null);
+      i++;
+      setTimeout(next, 350);
+    }, delay);
+  }
+  setTimeout(next, 600);
+</script>
 </body>
 </html>

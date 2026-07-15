@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup C — Warm Editorial</title>
+<style>
+  :root{ --bg:#faf7f2; --ink:#1c1a17; --sub:#6b645a; --line:#e5dfd5; --accent:#d94f04; --panel:#fffdf9; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg)}
+  .sans{font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+  nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(250,247,242,.93);backdrop-filter:blur(8px)}
+  .nav-in{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-weight:700;font-size:17px;font-style:italic}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{color:var(--sub);text-decoration:none;font-size:14px;font-weight:600;font-family:Inter,Arial,sans-serif}
+  .nav-links a.on{color:var(--accent)}
+
+  header{padding:88px 0 60px;border-bottom:1px solid var(--line)}
+  .kicker{font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  h1{font-size:clamp(38px,6vw,60px);font-weight:500;letter-spacing:-1px;line-height:1.08}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-size:19px;line-height:1.65;color:var(--sub);max-width:600px;margin-top:22px}
+  .cta{display:flex;gap:12px;margin-top:32px}
+  .btn{padding:12px 24px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;font-family:Inter,Arial,sans-serif}
+  .btn.pri{background:var(--ink);color:var(--bg)}
+  .btn.sec{border:1.5px solid var(--ink);color:var(--ink)}
+
+  section{padding:56px 0}
+  h2{font-size:15px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--sub);font-family:Inter,Arial,sans-serif;margin-bottom:28px}
+
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;background:var(--panel);
+    border:1px solid var(--line);border-radius:6px;padding:36px}
+  @media(max-width:760px){.feature{grid-template-columns:1fr}}
+  .f-tag{font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+  .feature h3{font-size:30px;font-weight:500;letter-spacing:-.5px;margin:12px 0 14px;line-height:1.15}
+  .feature p{font-size:16.5px;line-height:1.7;color:var(--sub)}
+  .f-meta{margin-top:18px;font-family:Inter,Arial,sans-serif;font-size:13px;color:var(--sub)}
+  .f-meta b{color:var(--ink)}
+  .feature img{width:100%;border:1px solid var(--line);border-radius:4px;display:block}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--sub);font-size:14px;font-family:Inter,Arial,sans-serif}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <div class="logo">Salman Saab</div>
+  <div class="nav-links"><a class="on" href="#">Home</a><a href="#">Projects</a><a href="#">About</a><a href="#">Contact</a></div>
+</div></nav>
+
+<div class="wrap">
+  <header>
+    <div class="kicker">Game Developer &amp; AI Builder</div>
+    <h1>When I get an idea now,<br>I <em>build</em> it.</h1>
+    <p class="lede">I'm Salman Saab, studying Creative Media &amp; Game Technologies at Hanze University in Groningen.
+      I build agents, apps and game characters you can talk to. Every project started as a real problem in my own life.</p>
+    <div class="cta"><a class="btn pri" href="#">See my projects</a><a class="btn sec" href="#">Get in touch</a></div>
+  </header>
+
+  <section>
+    <h2>Featured project</h2>
+    <div class="feature">
+      <div>
+        <div class="f-tag">In daily use</div>
+        <h3>A coding agent I run from my phone</h3>
+        <p>I send it a message or a voice note through Telegram. It works on my real projects, edits files and runs
+          tools, then answers back by text or voice. Nothing changes without my approval first. I built it to turn dead
+          time at my restaurant job into real work, and now I use it almost every day.</p>
+        <div class="f-meta"><b>Built with:</b> claude-agent-sdk · Telegram API · voice in/out</div>
+      </div>
+      <img src="../assets/img/telegram-chat.jpg" alt="A real session with the agent">
+    </div>
+  </section>
+
+  <footer>© 2026 Salman Saab · Groningen, NL</footer>
+</div>
+</body>
+</html>

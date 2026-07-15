@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salman Saab — Concept 1: The Chat</title>
+<style>
+  :root{
+    --bg:#f3f2ee; --card:#ffffff; --ink:#20232a; --sub:#6d7480; --line:#e5e3dc;
+    --tg:#2ea6da; --bubble-in:#ffffff; --bubble-out:#daf0fb;
+    --accent:#2ea6da; --warm:#f6efe4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(243,242,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;justify-content:space-between;align-items:center;height:60px}
+  .logo{font-weight:800;font-size:15px}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{color:var(--sub);text-decoration:none;font-size:14px;font-weight:600}
+  .nav-links a:hover{color:var(--ink)}
+
+  /* CHAT HERO */
+  .chat-stage{display:flex;justify-content:center;padding:56px 0 30px}
+  .phone{width:min(430px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;
+    box-shadow:0 18px 50px rgba(40,45,60,.12);overflow:hidden}
+  .chat-top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#fbfaf7}
+  .ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2ea6da,#7cc7e8);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
+  .chat-top .who b{display:block;font-size:15px}
+  .chat-top .who span{font-size:12.5px;color:var(--accent)}
+  .chat-body{padding:18px 16px 22px;display:flex;flex-direction:column;gap:10px;min-height:340px;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(46,166,218,.05), transparent 45%),
+      #f7f9fa}
+  .msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.5;
+    opacity:0;transform:translateY(8px);transition:opacity .35s, transform .35s;
+    background:var(--bubble-in);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start;
+    box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .msg.show{opacity:1;transform:none}
+  .typing{align-self:flex-start;padding:12px 16px;border-radius:16px;border-bottom-left-radius:6px;
+    background:var(--bubble-in);border:1px solid var(--line);display:none}
+  .typing.show{display:flex;gap:4px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#b6bec9;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+  .chat-hint{text-align:center;font-size:12.5px;color:var(--sub);padding:10px 0 16px;background:#f7f9fa}
+
+  /* SECTIONS */
+  section{padding:44px 0}
+  .tier{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--sub);margin:34px 0 16px}
+  .tier b{color:var(--accent)}
+
+  .cards{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;
+    box-shadow:0 8px 24px rgba(40,45,60,.06);transition:transform .15s, box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(40,45,60,.10)}
+  .card.wide{grid-column:span 2}
+  @media(max-width:760px){.card.wide{grid-column:span 1}}
+  .card h3{font-size:19px;font-weight:800;letter-spacing:-.2px;margin-bottom:8px}
+  .card p{font-size:14.5px;line-height:1.65;color:var(--sub)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tag{font-size:11.5px;font-weight:700;color:var(--sub);background:var(--warm);border-radius:6px;padding:4px 9px}
+  .card img{width:100%;border-radius:12px;border:1px solid var(--line);margin-top:16px;display:block}
+  .shots2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .shots2 img{margin-top:0}
+  @media(max-width:560px){.shots2{grid-template-columns:1fr}}
+
+  /* ABOUT */
+  .about{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;
+    box-shadow:0 8px 24px rgba(40,45,60,.06)}
+  .about h2{font-size:22px;font-weight:800;margin-bottom:14px}
+  .about p{font-size:15.5px;line-height:1.7;color:var(--sub);margin-bottom:12px;max-width:680px}
+
+  footer{padding:44px 0 60px}
+  .contact{display:flex;flex-wrap:wrap;gap:12px}
+  .contact a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:10px 18px;box-shadow:0 4px 12px rgba(40,45,60,.05)}
+  .contact a:hover{border-color:var(--accent)}
+  .fine{color:var(--sub);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <div class="logo">Salman Saab</div>
+  <div class="nav-links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<div class="wrap">
+
+  <div class="chat-stage">
+    <div class="phone">
+      <div class="chat-top">
+        <div class="ava">S</div>
+        <div class="who"><b>Salman Saab</b><span>online</span></div>
+      </div>
+      <div class="chat-body" id="chat">
+        <div class="msg">Hey, I'm Salman 👋</div>
+        <div class="msg">I'm a game developer in Groningen, and I build things with AI.</div>
+        <div class="msg">Most of my projects started as a problem in my own life. My meetings needed transcribing. My Dutch needed practice. My sister quit guitar.</div>
+        <div class="msg">So I built something for each one. And I actually use them.</div>
+        <div class="msg">This page looks like a chat because my favorite project is a coding agent I run from my phone, through Telegram.</div>
+        <div class="msg">Scroll down, I'll show you 👇</div>
+        <div class="typing" id="typing"><i></i><i></i><i></i></div>
+      </div>
+      <div class="chat-hint">This is how I introduce myself. The projects below are how I prove it.</div>
+    </div>
+  </div>
+
+  <section id="projects">
+
+    <div class="tier"><b>●</b> Things I use every day</div>
+    <div class="cards">
+      <div class="card wide">
+        <h3>A coding agent in my pocket</h3>
+        <p>I work at a restaurant, and some shifts have an hour where everything is done and there is nothing to do.
+          I did not want to waste that time. So I built a coding agent I reach through Telegram: I send a message or
+          a voice note, it works on my real projects, edits files and runs tools, and answers back by text or voice.
+          It cannot change anything without my approval. It turned dead time into shipped work.</p>
+        <div class="tags"><span class="tag">claude-agent-sdk</span><span class="tag">Telegram API</span><span class="tag">voice in &amp; out</span><span class="tag">photo/video input</span></div>
+        <div class="shots2">
+          <img src="../assets/img/telegram-arch.png" alt="How the agent works">
+          <img src="../assets/img/telegram-chat.jpg" alt="A real session">
+        </div>
+      </div>
+      <div class="card">
+        <h3>Saskia, my Dutch tutor</h3>
+        <p>My Dutch teacher said to speak Dutch ten minutes a day, but nobody at home speaks Dutch. So I made Saskia.
+          She listens to me speak, corrects my word order, and when I get stuck and slip into English she hands the
+          words back in Dutch. My real teacher sat in on a session to evaluate her.</p>
+        <div class="tags"><span class="tag">speech to speech</span><span class="tag">web app</span></div>
+        <img src="../assets/img/saskia.png" alt="Saskia correcting my Dutch">
+      </div>
+      <div class="card">
+        <h3>Meeting Agent</h3>
+        <p>Every stakeholder meeting in my group project produced a long recording, and transcribing them by hand was
+          eating hours. This agent takes an audio file of any length and decides on its own how to handle it:
+          inspect, transcribe, write the report, save it. I ran it on our real meetings.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Claude tool use</span><span class="tag">Whisper</span></div>
+        <img src="../assets/img/agent-run.png" alt="The agent calling tools on a real recording">
+      </div>
+    </div>
+
+    <div class="tier"><b>●</b> Games</div>
+    <div class="cards">
+      <div class="card wide">
+        <h3>Nova, a game character you talk to</h3>
+        <p>A Unity NPC with no dialogue tree. You hold a key and speak. Whisper transcribes it, Claude answers as Nova,
+          and she speaks back. She remembers the whole conversation. The technical part was wiring three APIs into one
+          pipeline. The harder part was making a character worth talking to twice.</p>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Claude API</span><span class="tag">Whisper</span><span class="tag">ElevenLabs</span></div>
+        <div class="shots2">
+          <img src="../assets/img/nova-1.png" alt="Nova responding in character">
+          <img src="../assets/img/nova-2.png" alt="Nova remembering the conversation">
+        </div>
+      </div>
+    </div>
+
+    <div class="tier"><b>●</b> Client work</div>
+    <div class="cards">
+      <div class="card wide">
+        <h3>AI Factory Groningen</h3>
+        <p>A real client with a vague brief: decide which organizations are ready to use publicly funded AI compute.
+          Our team of four designed a three-stage intake framework and a chatbot. I was Scrum Master, did the
+          AI-readiness research behind our assessment dimensions, and built the model comparison for the bot.</p>
+        <div class="tags"><span class="tag">Scrum Master</span><span class="tag">research</span><span class="tag">model comparison</span></div>
+        <img src="../assets/img/scrum.png" alt="Our sprint board">
+      </div>
+    </div>
+
+    <div class="tier"><b>●</b> Building now</div>
+    <div class="cards">
+      <div class="card wide">
+        <h3>A guitar coach that sees you play</h3>
+        <p>My sister stopped learning guitar. Tutorials bored her, apps and teachers cost too much. I asked her: if I
+          made you a live teacher, would you try again? She said yes. Through the phone camera it sees her hands,
+          through the mic it hears what she plays, and it coaches her while she practises. Long-run build, not rushed.</p>
+        <div class="tags"><span class="tag">Gemini Live</span><span class="tag">camera + audio</span><span class="tag">in progress</span></div>
+        <div class="shots2">
+          <img src="../assets/img/guitar-flow.png" alt="How the coach works">
+          <img src="../assets/img/guitar-app.png" alt="Watching a real player">
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <h2>About me</h2>
+      <p>I started using AI early and stayed skeptical for a while. The tools were not good enough, so I pulled back.
+        That changed during my internship, when the models got better and I used them to wire a narrative game
+        together in Unity. For once AI made me better at the technical work instead of doing it for me.</p>
+      <p>Since then I went from using AI to building with it. I push tools until they break, because where they break
+        is where you learn how they actually work. That also keeps me honest about what they can and cannot do.</p>
+      <p>I'm in my third year of Creative Media &amp; Game Technologies at Hanze University, with a minor in AI.
+        Based in Groningen, originally from Kuwait. Next to building, I've led teams as Scrum Master, I work in a
+        restaurant, and I'm learning Dutch. Saskia helps.</p>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="contact">
+      <a href="mailto:salmansaab35@gmail.com">✉ salmansaab35@gmail.com</a>
+      <a href="https://t.me/Saabsalman" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.linkedin.com/in/salman-saab-141b3a230" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SalmanSaab" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="fine">© 2026 Salman Saab · built by me, reviewed by my agents</p>
+  </footer>
+
+</div>
+
+<script>
+  const msgs = document.querySelectorAll('.msg');
+  const typing = document.getElementById('typing');
+  let i = 0;
+  function next(){
+    if(i >= msgs.length){ typing.classList.remove('show'); return; }
+    typing.classList.add('show');
+    const delay = 500 + Math.min(msgs[i].textContent.length * 14, 1300);
+    setTimeout(()=>{
+      typing.classList.remove('show');
+      msgs[i].classList.add('show');
+      msgs[i].parentNode.insertBefore(typing, msgs[i+1] || null);
+      i++;
+      setTimeout(next, 350);
+    }, delay);
+  }
+  setTimeout(next, 600);
+</script>
+</body>
+</html>

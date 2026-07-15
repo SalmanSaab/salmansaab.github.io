@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salman Saab — Concept 2: The Quiet Pro</title>
+<style>
+  :root{
+    --bg:#fbfaf7; --ink:#1d2025; --sub:#6b7280; --line:#e8e6df; --accent:#e2574c;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;justify-content:space-between;align-items:center;height:58px}
+  .logo{font-weight:800;font-size:15px}
+  .logo em{font-style:normal;color:var(--accent)}
+  .nav-links{display:flex;gap:22px}
+  .nav-links a{color:var(--sub);text-decoration:none;font-size:14px;font-weight:600}
+  .nav-links a:hover{color:var(--ink)}
+
+  header{padding:84px 0 30px}
+  h1{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-1px;line-height:1.12}
+  .lede{font-size:17px;line-height:1.65;color:var(--sub);margin-top:16px;max-width:560px}
+  .now{margin-top:26px;display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:var(--sub);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+  .now .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 0 rgba(226,87,76,.5);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(226,87,76,0)}100%{box-shadow:0 0 0 0 rgba(226,87,76,0)}}
+  .now b{color:var(--ink)}
+
+  section{padding:36px 0}
+  .tier{font-size:12.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--sub);
+    margin:30px 0 6px;display:flex;align-items:center;gap:10px}
+  .tier::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .proj{display:grid;grid-template-columns:1fr 210px;gap:22px;align-items:start;
+    padding:24px 0;border-bottom:1px solid var(--line)}
+  .proj:last-child{border-bottom:none}
+  @media(max-width:640px){.proj{grid-template-columns:1fr}}
+  .proj h3{font-size:18.5px;font-weight:800;letter-spacing:-.2px}
+  .proj h3 span{font-size:12px;font-weight:700;color:var(--accent);margin-left:8px;letter-spacing:.5px}
+  .proj p{font-size:14.5px;line-height:1.65;color:var(--sub);margin-top:8px;max-width:480px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:3px 8px;background:var(--card)}
+  .proj img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#fff;
+    box-shadow:0 6px 18px rgba(30,33,40,.07)}
+  .proj .thumbs{display:flex;flex-direction:column;gap:10px}
+
+  .about-sec p{font-size:15.5px;line-height:1.7;color:var(--sub);margin-bottom:12px;max-width:600px}
+  .about-sec h2, .contact-sec h2{font-size:20px;font-weight:800;margin-bottom:14px}
+
+  footer{padding:20px 0 64px}
+  .contact{display:flex;flex-wrap:wrap;gap:10px}
+  .contact a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;
+    border:1px solid var(--line);border-radius:10px;padding:9px 16px;background:var(--card)}
+  .contact a:hover{border-color:var(--accent)}
+  .fine{color:var(--sub);font-size:12.5px;margin-top:26px}
+  .fine em{font-style:normal;color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <div class="logo">salman saab <em>v.1</em></div>
+  <div class="nav-links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<div class="wrap">
+
+  <header>
+    <h1>Game developer.<br>I build with AI, and I use what I build.</h1>
+    <p class="lede">I'm Salman. Most of my projects started as a problem in my own life: my meetings needed
+      transcribing, my Dutch needed practice, my sister quit guitar. So I built something for each one.</p>
+    <div class="now"><span class="pulse"></span> Now building: <b>a guitar coach that watches you play</b></div>
+  </header>
+
+  <section id="projects">
+
+    <div class="tier">Things I use every day</div>
+
+    <div class="proj">
+      <div>
+        <h3>Telegram coding agent</h3>
+        <p>I work at a restaurant, and some shifts have an hour where there is nothing to do. I did not want to waste
+          that time. So I built a coding agent I reach through Telegram: I send a message or a voice note, it works on
+          my real projects, edits files and runs tools, and answers back by text or voice. Nothing changes without my
+          approval. It turned dead time into shipped work.</p>
+        <div class="tags"><span class="tag">claude-agent-sdk</span><span class="tag">Telegram API</span><span class="tag">voice in &amp; out</span></div>
+      </div>
+      <div class="thumbs">
+        <img src="../assets/img/telegram-chat.jpg" alt="A real session with the agent">
+        <img src="../assets/img/telegram-arch.png" alt="How it works">
+      </div>
+    </div>
+
+    <div class="proj">
+      <div>
+        <h3>Saskia, my Dutch tutor</h3>
+        <p>My Dutch teacher said to speak Dutch ten minutes a day, but nobody at home speaks Dutch. So I made Saskia.
+          She listens to me speak, corrects my word order, and when I slip into English she hands the words back in
+          Dutch. My real teacher sat in on a session to evaluate her.</p>
+        <div class="tags"><span class="tag">speech to speech</span><span class="tag">web app</span></div>
+      </div>
+      <div class="thumbs"><img src="../assets/img/saskia.png" alt="Saskia correcting my Dutch"></div>
+    </div>
+
+    <div class="proj">
+      <div>
+        <h3>Meeting Agent</h3>
+        <p>Stakeholder meetings produced long recordings and transcribing them by hand was eating hours. This agent
+          takes an audio file of any length and decides on its own how to handle it: inspect, transcribe, write the
+          report, save it. I ran it on our real meetings.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Claude tool use</span><span class="tag">Whisper</span></div>
+      </div>
+      <div class="thumbs"><img src="../assets/img/agent-run.png" alt="The agent working on a real recording"></div>
+    </div>
+
+    <div class="tier">Games</div>
+
+    <div class="proj">
+      <div>
+        <h3>Nova <span>NPC you can talk to</span></h3>
+        <p>A Unity character with no dialogue tree. You hold a key and speak. Whisper transcribes it, Claude answers
+          as Nova, and she speaks back. She remembers the whole conversation. Wiring three APIs into one pipeline was
+          the easy part. Making a character worth talking to twice was the real work.</p>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Claude API</span><span class="tag">ElevenLabs</span></div>
+      </div>
+      <div class="thumbs">
+        <img src="../assets/img/nova-1.png" alt="Nova responding in character">
+        <img src="../assets/img/nova-2.png" alt="Nova remembering the conversation">
+      </div>
+    </div>
+
+    <div class="tier">Client work</div>
+
+    <div class="proj">
+      <div>
+        <h3>AI Factory Groningen</h3>
+        <p>A real client with a vague brief: decide which organizations are ready to use publicly funded AI compute.
+          Our team of four designed a three-stage intake framework and a chatbot. I was Scrum Master, did the
+          AI-readiness research behind our assessment dimensions, and built the model comparison for the bot.</p>
+        <div class="tags"><span class="tag">Scrum Master</span><span class="tag">research</span><span class="tag">model comparison</span></div>
+      </div>
+      <div class="thumbs"><img src="../assets/img/scrum.png" alt="Our sprint board"></div>
+    </div>
+
+    <div class="tier">Building now</div>
+
+    <div class="proj">
+      <div>
+        <h3>Guitar coach <span>in progress</span></h3>
+        <p>My sister stopped learning guitar. Tutorials bored her, apps and teachers cost too much. I asked her: if I
+          made you a live teacher, would you try again? She said yes. Through the phone camera it sees her hands,
+          through the mic it hears what she plays, and it coaches her while she practises.</p>
+        <div class="tags"><span class="tag">Gemini Live</span><span class="tag">camera + audio</span></div>
+      </div>
+      <div class="thumbs"><img src="../assets/img/guitar-app.png" alt="Watching a real player"></div>
+    </div>
+
+  </section>
+
+  <section id="about" class="about-sec">
+    <div class="tier">About</div>
+    <p>I started using AI early and stayed skeptical for a while. The tools were not good enough, so I pulled back.
+      That changed during my internship, when I used the newer models to wire a narrative game together in Unity and
+      they made me better at the technical work instead of doing it for me.</p>
+    <p>I push tools until they break, because where they break is where you learn how they actually work. That keeps
+      me honest about what they can and cannot do.</p>
+    <p>Third year of Creative Media &amp; Game Technologies at Hanze University, minor in AI. Based in Groningen,
+      originally from Kuwait. I've led teams as Scrum Master, and I'm learning Dutch. Saskia helps.</p>
+  </section>
+
+  <footer id="contact" class="contact-sec">
+    <div class="tier">Contact</div>
+    <div class="contact">
+      <a href="mailto:salmansaab35@gmail.com">✉ salmansaab35@gmail.com</a>
+      <a href="https://t.me/Saabsalman" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.linkedin.com/in/salman-saab-141b3a230" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SalmanSaab" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="fine">© 2026 Salman Saab · site <em>v.1</em>, like everything I build, it will get iterated</p>
+  </footer>
+
+</div>
+</body>
+</html>
