@@ -26,7 +26,8 @@
   .phone{width:min(430px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;
     box-shadow:0 18px 50px rgba(40,45,60,.12);overflow:hidden}
   .chat-top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:#fbfaf7}
-  .ava{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}
+  .ava{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2ea6da,#7cc7e8);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
   .chat-top .who b{display:block;font-size:15px}
   .chat-top .who span{font-size:12.5px;color:var(--accent)}
   .chat-body{padding:18px 16px 22px;display:flex;flex-direction:column;gap:10px;min-height:340px;
@@ -70,9 +71,7 @@
   /* ABOUT */
   .about{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;
     box-shadow:0 8px 24px rgba(40,45,60,.06)}
-  .about-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
-  .about-head img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
-  .about h2{font-size:22px;font-weight:800}
+  .about h2{font-size:22px;font-weight:800;margin-bottom:14px}
   .about p{font-size:15.5px;line-height:1.7;color:var(--sub);margin-bottom:12px;max-width:680px}
 
   footer{padding:44px 0 60px}
@@ -95,19 +94,18 @@
   <div class="chat-stage">
     <div class="phone">
       <div class="chat-top">
-        <img class="ava" src="assets/img/salman.jpg" alt="Salman Saab">
+        <div class="ava">S</div>
         <div class="who"><b>Salman Saab</b><span>online</span></div>
       </div>
       <div class="chat-body" id="chat">
-        <div class="msg">Hey, I'm Salman 👋</div>
-        <div class="msg">I'm a game developer in Groningen, and I build things with AI.</div>
-        <div class="msg">Most of my projects started as a problem in my own life. My meetings needed transcribing. My Dutch needed practice. My sister quit guitar.</div>
-        <div class="msg">So I built something for each one. And I actually use them.</div>
-        <div class="msg">This page looks like a chat because my favorite project is a coding agent I run from my phone, through Telegram.</div>
-        <div class="msg">Scroll down, I'll show you 👇</div>
+        <div class="msg">hey, Salman here</div>
+        <div class="msg">game developer in Groningen. most of what I build starts with something in my own life not working</div>
+        <div class="msg">my meetings needed transcribing. my Dutch needs work. my sister quit guitar. there's a project below for each of those</div>
+        <div class="msg">the page looks like Telegram because my most-used project is a coding agent that lives in my Telegram. I run my real work through it from my phone</div>
+        <div class="msg">everything below is real, most of it I use daily</div>
         <div class="typing" id="typing"><i></i><i></i><i></i></div>
       </div>
-      <div class="chat-hint">This is how I introduce myself. The projects below are how I prove it.</div>
+      <div class="chat-hint">no bot behind this one. the working ones are below.</div>
     </div>
   </div>
 
@@ -191,10 +189,7 @@
 
   <section id="about">
     <div class="about">
-      <div class="about-head">
-        <img src="assets/img/salman.jpg" alt="Salman Saab">
-        <h2>About me</h2>
-      </div>
+      <h2>About me</h2>
       <p>I started using AI early and stayed skeptical for a while. The tools were not good enough, so I pulled back.
         That changed during my internship, when the models got better and I used them to wire a narrative game
         together in Unity. For once AI made me better at the technical work instead of doing it for me.</p>
@@ -213,7 +208,7 @@
       <a href="https://www.linkedin.com/in/salman-saab-141b3a230" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/SalmanSaab" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <p class="fine">© 2026 Salman Saab · built by me, reviewed by my agents</p>
+    <p class="fine">© 2026 Salman Saab</p>
   </footer>
 
 </div>
