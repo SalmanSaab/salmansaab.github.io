@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Projects — Salman Saab</title>
+<link rel="stylesheet" href="assets/style.css" />
+<style>
+  .proj{margin-bottom:18px;scroll-margin-top:80px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="index.html">Salman Saab</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a class="on" href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div></nav>
+
+<div class="wrap">
+
+  <div class="page-title">
+    <h1>Projects</h1>
+    <p>All screenshots are from the real, working builds.</p>
+  </div>
+
+  <section>
+
+    <div class="tier">In daily use</div>
+
+    <div class="card proj" id="telegram">
+      <h3>Telegram coding agent</h3>
+      <p>A coding agent controlled through Telegram. It works on real repositories from my phone: edits files,
+        runs tools, and reports back by text or voice. Input can be text, voice notes, photos or video; for video
+        it extracts frames and transcribes the audio. Every file change goes through an approval gate before it
+        happens. Built on the claude-agent-sdk.</p>
+      <div class="tags"><span class="tag status">in daily use</span><span class="tag">claude-agent-sdk</span><span class="tag">Telegram API</span><span class="tag">voice in &amp; out</span><span class="tag">media pipeline</span></div>
+      <div class="shots2">
+        <img src="assets/img/telegram-arch.png" alt="Architecture: request, approval gate, tools">
+        <img src="assets/img/telegram-chat.jpg" alt="A real session: request, approval, delivery">
+      </div>
+    </div>
+
+    <div class="card proj" id="saskia">
+      <h3>Saskia — Dutch speaking tutor</h3>
+      <p>A voice tutor for practising spoken Dutch. She corrects word order in real time, suggests better words and
+        expressions, and when the speaker switches to English mid-sentence she translates it back to Dutch and flags
+        the new vocabulary. Built as a web app; evaluated in a live session by a professional Dutch teacher.</p>
+      <div class="tags"><span class="tag status">in daily use</span><span class="tag">speech to speech</span><span class="tag">web app</span></div>
+      <img src="assets/img/saskia.png" alt="Saskia correcting Dutch word order">
+    </div>
+
+    <div class="card proj" id="meeting">
+      <h3>Meeting Agent</h3>
+      <p>Takes an audio recording of any length and produces a structured report: summary, key topics, decisions,
+        action items, open questions, quotes. Runs as an agent loop, not a fixed pipeline: Claude decides which tools
+        to call (inspect file, transcribe, write, save) and adjusts if something fails. Handles files over the
+        transcription size limit by chunking with ffmpeg. Used on real stakeholder meetings.</p>
+      <div class="tags"><span class="tag status">working</span><span class="tag">Python</span><span class="tag">Claude tool use</span><span class="tag">Whisper</span><span class="tag">ffmpeg</span></div>
+      <div class="shots2">
+        <img src="assets/img/agent-run.png" alt="Autonomous tool calls on a real recording">
+        <img src="assets/img/agent-done.png" alt="Finished report saved">
+      </div>
+    </div>
+
+    <div class="tier">Games</div>
+
+    <div class="card proj" id="nova">
+      <h3>Nova — a game NPC with no dialogue tree</h3>
+      <p>A Unity character you speak to with your voice. Hold a key and talk: Whisper transcribes, Claude answers in
+        character, ElevenLabs speaks the reply. Full conversation memory across the session, capped and trimmed to
+        keep API costs stable. Three APIs run in one async pipeline inside Unity, including the callback handling
+        and rate-limit issues that come with that.</p>
+      <div class="tags"><span class="tag status">working prototype</span><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Claude API</span><span class="tag">Whisper</span><span class="tag">ElevenLabs</span></div>
+      <div class="shots2">
+        <img src="assets/img/nova-1.png" alt="Nova answering in character">
+        <img src="assets/img/nova-2.png" alt="Nova referencing earlier conversation">
+      </div>
+    </div>
+
+    <div class="tier">Client work</div>
+
+    <div class="card proj" id="aifactory">
+      <h3>AI Factory Groningen — intake framework &amp; chatbot</h3>
+      <p>Client project for the AI Factory Groningen (EuroHPC infrastructure). The deliverable: a three-stage intake
+        framework that assesses whether applying organizations are ready to use large-scale AI compute, plus an
+        intake chatbot that pre-screens applicants and hands assessors a clean summary. Team of four. My part:
+        Scrum Master, the AI-readiness research behind the five assessment dimensions, and the LLM model comparison
+        for the chatbot.</p>
+      <div class="tags"><span class="tag status">delivered</span><span class="tag">Scrum Master</span><span class="tag">research</span><span class="tag">model comparison</span></div>
+      <img src="assets/img/scrum.png" alt="Sprint board for the project">
+    </div>
+
+    <div class="tier">In development</div>
+
+    <div class="card proj" id="guitar">
+      <h3>Guitar coach</h3>
+      <p>An AI guitar teacher that works through a phone camera and microphone: it sees the player's hands, hears
+        what is played, and coaches out loud during practice. Different from note-checking apps like Yousician —
+        it's a back-and-forth with a teacher, not a fixed lesson path. First web prototype tested with a small user
+        survey; currently wiring the realtime coaching loop.</p>
+      <div class="tags"><span class="tag status">in development</span><span class="tag">Gemini Live</span><span class="tag">camera + audio</span></div>
+      <div class="shots2">
+        <img src="assets/img/guitar-flow.png" alt="System flow: camera and mic in, spoken coaching out">
+        <img src="assets/img/guitar-app.png" alt="The app watching a real player">
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <div class="foot-links">
+      <a href="mailto:salmansaab35@gmail.com">salmansaab35@gmail.com</a>
+      <a href="https://t.me/Saabsalman" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.linkedin.com/in/salman-saab-141b3a230" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SalmanSaab" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    © 2026 Salman Saab · Groningen, NL
+  </footer>
+
+</div>
+</body>
+</html>
