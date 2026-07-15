@@ -10,40 +10,48 @@
   .hero{display:grid;grid-template-columns:1fr 340px;gap:44px;align-items:center;padding:56px 0 30px}
   @media(max-width:760px){.hero{grid-template-columns:1fr}}
   .hero h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-1px;line-height:1.1}
+  .hero h1 em{font-style:normal;color:var(--accent)}
   .hero .role{font-size:17px;color:var(--sub);margin-top:14px;line-height:1.6;max-width:420px}
   .hero .cta{display:flex;gap:12px;margin-top:26px}
 
   .phone{width:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;
-    box-shadow:0 18px 50px rgba(40,45,60,.12);overflow:hidden}
+    box-shadow:0 18px 50px rgba(40,45,60,.14);overflow:hidden}
   .chat-top{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);background:#fbfaf7}
   .ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ea6da,#7cc7e8);
     display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px}
   .chat-top .who b{display:block;font-size:14px}
-  .chat-top .who span{font-size:12px;color:var(--accent)}
-  .chat-body{padding:16px 14px 18px;display:flex;flex-direction:column;gap:9px;min-height:190px;background:#f7f9fa}
+  .chat-top .who span{font-size:12px;color:var(--chat)}
+  .chat-body{padding:16px 14px 18px;display:flex;flex-direction:column;gap:9px;min-height:230px;background:#f7f9fa}
   .msg{max-width:90%;padding:9px 13px;border-radius:15px;font-size:13.5px;line-height:1.5;
     opacity:0;transform:translateY(8px);transition:opacity .35s, transform .35s;
     background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start;
     box-shadow:0 1px 2px rgba(0,0,0,.04)}
   .msg.show{opacity:1;transform:none}
+  .msg.out{align-self:flex-end;background:#daf0fb;border-color:#c2e4f5;
+    border-bottom-left-radius:15px;border-bottom-right-radius:5px}
   .typing{align-self:flex-start;padding:11px 14px;border-radius:15px;border-bottom-left-radius:5px;
     background:var(--card);border:1px solid var(--line);display:none}
   .typing.show{display:flex;gap:4px}
   .typing i{width:5px;height:5px;border-radius:50%;background:#b6bec9;animation:blink 1.2s infinite}
   .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
   @keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;opacity:0;transition:opacity .4s}
+  .quick.show{opacity:1}
+  .qchip{font-size:12.5px;font-weight:700;color:var(--chat);border:1.5px solid var(--chat);
+    border-radius:999px;padding:6px 13px;background:#fff;cursor:pointer;transition:background .15s, color .15s}
+  .qchip:hover{background:var(--chat);color:#fff}
 
   .teasers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
   @media(max-width:760px){.teasers{grid-template-columns:1fr}}
   .teaser{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;
     text-decoration:none;color:var(--ink);box-shadow:0 6px 18px rgba(40,45,60,.05);
-    transition:transform .15s, border-color .15s;display:block}
-  .teaser:hover{transform:translateY(-3px);border-color:var(--accent)}
+    transition:box-shadow .2s, border-color .2s;display:block;will-change:transform}
+  .teaser:hover{border-color:var(--accent);box-shadow:0 14px 30px rgba(40,45,60,.10)}
   .teaser .k{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
   .teaser h3{font-size:16.5px;font-weight:800;margin:8px 0 6px}
   .teaser p{font-size:13.5px;line-height:1.55;color:var(--sub)}
   .all-link{margin-top:18px}
-  .all-link a{font-weight:700;font-size:14px;color:var(--accent);text-decoration:none}
+  .all-link a{font-weight:700;font-size:14px;color:var(--accent-ink);text-decoration:none}
 </style>
 </head>
 <body>
@@ -62,7 +70,7 @@
 
   <div class="hero">
     <div>
-      <h1>Game developer.<br>I build with AI.</h1>
+      <h1>Game developer.<br>I build with <em>AI</em>.</h1>
       <p class="role">Agents, speech pipelines, and game characters you can talk to.
         Built end to end: design, code, debugging, shipping.</p>
       <div class="cta">
@@ -87,17 +95,17 @@
   <section>
     <div class="tier">Selected work</div>
     <div class="teasers">
-      <a class="teaser" href="projects.html#telegram">
+      <a class="teaser reveal" href="projects.html#telegram">
         <div class="k">In daily use</div>
         <h3>Telegram coding agent</h3>
         <p>Works on real repositories from my phone. Voice, photo and video input. Approval gate on every change.</p>
       </a>
-      <a class="teaser" href="projects.html#nova">
+      <a class="teaser reveal" href="projects.html#nova">
         <div class="k">Games</div>
         <h3>Nova, a talking NPC</h3>
         <p>A Unity character with no dialogue tree. Speak to her, she answers in character and remembers the conversation.</p>
       </a>
-      <a class="teaser" href="projects.html#aifactory">
+      <a class="teaser reveal" href="projects.html#aifactory">
         <div class="k">Client work</div>
         <h3>AI Factory Groningen</h3>
         <p>Intake framework and chatbot that assess whether organizations are ready for publicly funded AI compute.</p>
@@ -119,11 +127,57 @@
 </div>
 
 <script>
-  const msgs = document.querySelectorAll('.msg');
+(function(){
+  const chat = document.getElementById('chat');
   const typing = document.getElementById('typing');
+  const msgs = Array.from(chat.querySelectorAll('.msg'));
   let i = 0;
+
+  function addMsg(text, out){
+    const m = document.createElement('div');
+    m.className = 'msg' + (out ? ' out' : '');
+    m.textContent = text;
+    chat.insertBefore(m, typing);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('show')));
+    return m;
+  }
+
+  function showQuick(options){
+    const q = document.createElement('div');
+    q.className = 'quick';
+    options.forEach(o=>{
+      const b = document.createElement('button');
+      b.className = 'qchip';
+      b.textContent = o.t;
+      b.addEventListener('click', ()=>{
+        q.remove();
+        addMsg(o.t, true);
+        if(o.href){ setTimeout(()=>{ location.href = o.href; }, 550); }
+        else if(o.reply){
+          typing.classList.add('show');
+          setTimeout(()=>{
+            typing.classList.remove('show');
+            addMsg(o.reply);
+            if(o.then) setTimeout(()=>showQuick(o.then), 300);
+          }, 900);
+        }
+      });
+      q.appendChild(b);
+    });
+    chat.appendChild(q);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>q.classList.add('show')));
+  }
+
   function next(){
-    if(i >= msgs.length){ typing.classList.remove('show'); return; }
+    if(i >= msgs.length){
+      typing.classList.remove('show');
+      showQuick([
+        {t:'show me the projects', href:'projects.html'},
+        {t:'who are you?', reply:'game developer in Groningen, third year CMGT at Hanze. the longer version is on the about page',
+          then:[{t:'take me there', href:'about.html'},{t:'projects first', href:'projects.html'}]}
+      ]);
+      return;
+    }
     typing.classList.add('show');
     const delay = 450 + Math.min(msgs[i].textContent.length * 12, 1100);
     setTimeout(()=>{
@@ -135,6 +189,8 @@
     }, delay);
   }
   setTimeout(next, 500);
+})();
 </script>
+<script src="assets/site.js"></script>
 </body>
 </html>
